@@ -1,0 +1,43 @@
+# Render blueprint. After the first deploy, fill the values marked sync: false with the real URLs.
+services:
+  - type: web
+    name: twiggy-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    envVars:
+      - {key: PYTHON_VERSION, value: 3.12.7}
+      - {key: ALLOWED_ORIGINS, sync: false}
+  - type: web
+    name: twiggy-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --app-dir mcp_server --host 0.0.0.0 --port $PORT
+    envVars:
+      - {key: PYTHON_VERSION, value: 3.12.7}
+      - {key: TWIGGY_API_URL, sync: false}
+  - type: web
+    name: twiggy-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --app-dir agent --host 0.0.0.0 --port $PORT
+    envVars:
+      - {key: PYTHON_VERSION, value: 3.12.7}
+      - {key: LLM_PROVIDER, value: gemini}
+      - {key: LLM_FALLBACK, value: none}
+      - {key: GEMINI_API_KEY, sync: false}
+      - {key: TWIGGY_API_URL, sync: false}
+      - {key: TWIGGY_MCP_URL, sync: false}
+      - {key: ALLOWED_ORIGINS, sync: false}
+  - type: web
+    name: twiggy-genie
+    runtime: static
+    rootDir: genie
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - {key: VITE_API_URL, sync: false}
+      - {key: VITE_AGENT_URL, sync: false}
