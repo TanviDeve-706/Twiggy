@@ -62,9 +62,6 @@ because its code exists.
                                                   incomplete
   -------------------------------------------------------------------------
 
-**Submission rule:** Update this table after running the final tests.
-Mark a feature as verified only when the relevant test has passed.
-
 ## Architecture
 
 The application has four runtime components:
@@ -487,22 +484,3 @@ twiggy-genie/
 ├── evals/         # End-to-end evaluation runner and results
 └── docs/          # Architecture notes
 ```
-
-## Submission checklist
-
-Before submission, verify each item:
-
--   [ ] GitHub repository visibility matches the assignment requirement.
--   [ ] No secrets exist in the current repository or Git history.
--   [ ] Live application link works in an incognito/private browser
-    window.
--   [ ] README includes setup, `.env.example`, test-login instructions,
-    feature status, tests, and AI usage log.
--   [ ] `docs/ARCHITECTURE.md` includes an architecture diagram, data
-    model, and design trade-offs.
--   [ ] Required API endpoints and the eight MCP tool names remain
-    unchanged.
--   [ ] At least 25 evaluation intents have been run successfully and
-    the actual results are included.
--   [ ] Cart addition, quantity update, order preview, and explicit
-    confirmation have been tested end-to-end.
