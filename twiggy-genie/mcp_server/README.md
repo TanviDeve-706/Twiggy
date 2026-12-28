@@ -128,8 +128,12 @@ For totals above ₹2,000, Genie displays an explicit high-value warning on the 
 
 ## Deploy (Render)
 1. Push to GitHub and create a Blueprint from `render.yaml`.
-2. Set `TWIGGY_API_URL` and `VITE_API_URL` to the API URL, `TWIGGY_MCP_URL` to the MCP URL ending in `/mcp`, `VITE_AGENT_URL` to the agent URL, and `ALLOWED_ORIGINS` to the web app URL. Add `GEMINI_API_KEY`.
-3. Redeploy, then connect MCP Inspector to `https://<mcp-host>/mcp` with a bearer token from `POST /api/eval/token`.
+2. The Blueprint supplies the deployed service URLs and `ALLOWED_ORIGINS`. Add `GEMINI_API_KEY` to the Genie Agent service. For an existing deployment not managed by the Blueprint, set:
+   - Frontend build environment: `VITE_API_URL=https://twiggy-f0mi.onrender.com` and `VITE_AGENT_URL=https://genie-agent-cz6z.onrender.com`
+   - Commerce API and Genie Agent: `ALLOWED_ORIGINS=https://twiggy-genie-frontend-co8g.onrender.com`
+   - MCP Server: `TWIGGY_API_URL=https://twiggy-f0mi.onrender.com`
+   - Genie Agent: `TWIGGY_API_URL=https://twiggy-f0mi.onrender.com` and `TWIGGY_MCP_URL=https://twiggy-mcp-server-a7dr.onrender.com/mcp`
+3. Redeploy the frontend after changing its `VITE_` variables; Vite embeds them at build time. Then connect MCP Inspector to `https://twiggy-mcp-server-a7dr.onrender.com/mcp` with a bearer token from `POST /api/eval/token`.
 
 Free services sleep when idle and lose the SQLite file on redeploy.
 

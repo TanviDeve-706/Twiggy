@@ -8,7 +8,7 @@ services:
     startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
     envVars:
       - {key: PYTHON_VERSION, value: 3.12.7}
-      - {key: ALLOWED_ORIGINS, sync: false}
+      - {key: ALLOWED_ORIGINS, value: https://twiggy-genie-frontend-co8g.onrender.com}
   - type: web
     name: twiggy-mcp
     runtime: python
@@ -17,7 +17,7 @@ services:
     startCommand: uvicorn server:app --app-dir mcp_server --host 0.0.0.0 --port $PORT
     envVars:
       - {key: PYTHON_VERSION, value: 3.12.7}
-      - {key: TWIGGY_API_URL, sync: false}
+      - {key: TWIGGY_API_URL, value: https://twiggy-f0mi.onrender.com}
   - type: web
     name: twiggy-agent
     runtime: python
@@ -29,9 +29,9 @@ services:
       - {key: LLM_PROVIDER, value: gemini}
       - {key: LLM_FALLBACK, value: none}
       - {key: GEMINI_API_KEY, sync: false}
-      - {key: TWIGGY_API_URL, sync: false}
-      - {key: TWIGGY_MCP_URL, sync: false}
-      - {key: ALLOWED_ORIGINS, sync: false}
+      - {key: TWIGGY_API_URL, value: https://twiggy-f0mi.onrender.com}
+      - {key: TWIGGY_MCP_URL, value: https://twiggy-mcp-server-a7dr.onrender.com/mcp}
+      - {key: ALLOWED_ORIGINS, value: https://twiggy-genie-frontend-co8g.onrender.com}
   - type: web
     name: twiggy-genie
     runtime: static
@@ -39,5 +39,5 @@ services:
     buildCommand: npm install && npm run build
     staticPublishPath: dist
     envVars:
-      - {key: VITE_API_URL, sync: false}
-      - {key: VITE_AGENT_URL, sync: false}
+      - {key: VITE_API_URL, value: https://twiggy-f0mi.onrender.com}
+      - {key: VITE_AGENT_URL, value: https://genie-agent-cz6z.onrender.com}

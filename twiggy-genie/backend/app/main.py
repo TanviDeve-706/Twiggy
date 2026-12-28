@@ -135,7 +135,7 @@ def seed(s: Session):
 with SessionLocal() as _s: seed(_s)
 
 app=FastAPI(title='Twiggy Genie Commerce API',version='1.0.0',description='Deterministic food commerce backend. The LLM recommends; the backend decides.')
-app.add_middleware(CORSMiddleware, allow_origins=os.getenv('ALLOWED_ORIGINS','http://localhost:5173,http://127.0.0.1:5173').split(','), allow_credentials=True, allow_methods=['*'], allow_headers=['*'])
+app.add_middleware(CORSMiddleware, allow_origins=os.getenv('ALLOWED_ORIGINS','http://localhost:5173,http://127.0.0.1:5173,https://twiggy-genie-frontend-co8g.onrender.com').split(','), allow_credentials=True, allow_methods=['*'], allow_headers=['*'])
 class ProfileIn(BaseModel):
     diet: str=Field(pattern='^(veg|jain|eggetarian|nonveg)$'); allergens:list[str]=[]; city:str; budget:int=500
     delivery_address:str|None=None; latitude:float|None=Field(default=None, ge=-90, le=90); longitude:float|None=Field(default=None, ge=-180, le=180)

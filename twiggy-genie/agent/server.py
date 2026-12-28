@@ -177,7 +177,7 @@ async def unwrap_errors(request, wrapped):
     exc = root_cause(wrapped)
     status, detail = (exc.status_code, exc.detail) if isinstance(exc, HTTPException) else (500, f"{type(exc).__name__}: {exc}")
     return JSONResponse({"detail": detail}, status_code=status)
-app.add_middleware(CORSMiddleware, allow_origins=os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","), allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=os.getenv("ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173,https://twiggy-genie-frontend-co8g.onrender.com").split(","), allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 def root_cause(exc: BaseException) -> BaseException:
     """The MCP client runs in a task group, which wraps real errors in ExceptionGroups."""
